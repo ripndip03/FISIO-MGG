@@ -123,3 +123,89 @@ section { padding: 6rem 6vw; }
   .steps { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 520px) { .steps, .appointment-form { grid-template-columns: 1fr; } }
+
+/* ===== Interacción ===== */
+.section-sub { color: var(--muted); margin-top: .8rem; }
+
+/* Cursor */
+.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .3s; }
+body.has-cursor .cursor-dot, body.has-cursor .cursor-ring { opacity: 1; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--deep); }
+.cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1.5px solid var(--teal); display: grid; place-items: center; transition: width .25s, height .25s, margin .25s, background .25s, border-color .25s, opacity .3s; }
+.cursor-ring.big { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: rgba(63,163,155,.14); border-color: transparent; }
+.cursor-label { font-family: var(--title); font-size: .68rem; font-weight: 600; color: var(--deep); opacity: 0; transition: opacity .2s; }
+.cursor-ring.big .cursor-label { opacity: 1; }
+.ripple { position: fixed; pointer-events: none; z-index: 99; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--teal); animation: ripple .8s ease-out forwards; }
+.ripple.r2 { animation-delay: .12s; opacity: 0; }
+@keyframes ripple { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(7); opacity: 0; } }
+
+/* Progreso en forma de columna */
+.spine-progress { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 5px; z-index: 40; }
+.spine-progress i { display: block; width: 16px; height: 7px; border-radius: 4px; background: var(--mint); transition: background .3s, transform .3s; }
+.spine-progress i.on { background: var(--teal); transform: scaleX(1.25); }
+
+/* Columna del hero */
+.hero-media { overflow: hidden; }
+body.has-cursor .hero-media { cursor: none; }
+.hero-spine { position: absolute; inset: 6% 0 14%; width: 100%; height: 80%; }
+.hero-spine .v { fill: var(--deep); transition: fill .4s; }
+.hero-spine .disc { fill: #7cc7bf; }
+.hero-spine .head { fill: var(--teal); }
+.hero-media.aligned .hero-spine .v { fill: var(--teal); }
+.hero-hint { position: absolute; left: 1.2rem; bottom: 1rem; font-size: .85rem; font-weight: 500; color: var(--deep); background: rgba(255,255,255,.85); padding: .4rem .9rem; border-radius: 999px; }
+.hint-on { display: none; } .aligned .hint-on { display: inline; } .aligned .hint-off { display: none; }
+
+/* Tarjetas con inclinación y foco de luz */
+.card { position: relative; overflow: hidden; transform-style: preserve-3d; will-change: transform; }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(63,163,155,.22), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.card:hover::before { opacity: 1; }
+.card .icon { transition: transform .4s cubic-bezier(.3,1.6,.5,1); display: inline-block; }
+.card:hover .icon { transform: scale(1.25) rotate(-8deg); }
+
+/* Mapa del cuerpo */
+.pain-wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 4rem; align-items: center; max-width: 1000px; margin: 0 auto; }
+.body-map { width: 100%; max-height: 520px; }
+.silhouette > * { fill: var(--mint); }
+.silhouette .limb { fill: none; stroke: var(--mint); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
+.silhouette .leg { stroke-width: 24; }
+.hotspot { cursor: pointer; outline: none; }
+.hotspot .core { fill: var(--teal); transition: r .2s, fill .2s; }
+.hotspot .halo { fill: none; stroke: var(--teal); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: halo 2s ease-out infinite; }
+.hotspot:hover .core, .hotspot:focus-visible .core { r: 9; }
+.hotspot.active .core { fill: #e5674f; r: 9; }
+.hotspot.active .halo { stroke: #e5674f; }
+.hotspot:focus-visible .core { stroke: var(--ink); stroke-width: 2; }
+@keyframes halo { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.pain-panel { background: var(--mist); border-radius: 24px; padding: 2.5rem; min-height: 300px; }
+.pain-panel.swap { animation: swap .45s ease; }
+@keyframes swap { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+.pain-zone { font-family: var(--title); font-weight: 600; color: var(--teal); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.pain-title { font-size: 1.6rem; color: var(--deep); margin: .4rem 0 .8rem; }
+.pain-text { color: var(--muted); }
+.pain-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1.6rem; }
+.pain-tags li { background: var(--white); color: var(--deep); font-size: .85rem; font-weight: 500; padding: .35rem .9rem; border-radius: 999px; border: 1px solid #c6e1dd; }
+
+/* Pasos con barra que se llena al pasar */
+.steps li { position: relative; border-top-color: transparent; transition: transform .3s; }
+.steps li::before, .steps li::after { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: 100%; background: var(--mint); }
+.steps li::after { background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .6s ease; }
+.steps li.in::after { transform: scaleX(.35); }
+.steps li:hover::after { transform: scaleX(1); }
+.steps li:hover { transform: translateY(-4px); }
+
+/* Opiniones */
+.review { transition: transform .3s, box-shadow .3s; }
+.review:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 18px 40px rgba(31,111,107,.14); }
+
+/* Botones magnéticos */
+.btn { will-change: transform; }
+
+@media (max-width: 900px) {
+  .spine-progress { display: none; }
+  .pain-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  .body-map { max-height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot .halo, .ripple { animation: none; opacity: 0; }
+  .card, .btn, .review, .steps li { transition: none; }
+}

@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+  <div class="spine-progress" aria-hidden="true" title="Tu progreso por la web"></div>
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="MGG Fisioterapia, inicio">
       <img src="logo-mark.svg" alt="" class="brand-logo" width="52" height="52">
@@ -20,8 +23,8 @@
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav">
       <a href="#servicios">Servicios</a>
+      <a href="#dolor">¿Dónde te duele?</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#como">Cómo trabajamos</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#cita" class="nav-cta">Pedir cita</a>
     </nav>
@@ -38,16 +41,18 @@
           <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
         </div>
       </div>
-      <div class="hero-media" role="img" aria-label="Foto principal de la clínica">
+      <div class="hero-media" data-cursor="Alinea">
         <span class="ph-label">Foto principal</span>
+        <svg class="hero-spine" viewBox="0 0 200 420" aria-label="Columna vertebral interactiva"></svg>
+        <p class="hero-hint"><span class="hint-off">Pasa el cursor por aquí para alinear la columna</span><span class="hint-on">Columna alineada. Así trabajamos.</span></p>
       </div>
     </section>
 
     <section class="stats">
-      <div class="reveal"><strong>+10</strong><span>años de experiencia</span></div>
-      <div class="reveal"><strong>+2.000</strong><span>pacientes atendidos</span></div>
+      <div class="reveal"><strong data-to="10" data-pre="+">+10</strong><span>años de experiencia</span></div>
+      <div class="reveal"><strong data-to="2000" data-pre="+">+2.000</strong><span>pacientes atendidos</span></div>
       <div class="reveal"><strong>1:1</strong><span>sesiones individuales</span></div>
-      <div class="reveal"><strong>4,9★</strong><span>valoración media</span></div>
+      <div class="reveal"><strong data-to="4.9" data-dec="1" data-suf="★">4,9★</strong><span>valoración media</span></div>
     </section>
 
     <section class="services" id="servicios">
@@ -56,12 +61,41 @@
         <h2>¿En qué podemos ayudarte?</h2>
       </div>
       <div class="grid-services">
-        <article class="reveal card"><div class="icon">🦴</div><h3>Fisioterapia traumatológica</h3><p>Esguinces, fracturas, tendinitis y recuperación tras cirugía.</p></article>
-        <article class="reveal card"><div class="icon">🏃</div><h3>Fisioterapia deportiva</h3><p>Prevención y tratamiento de lesiones para que vuelvas a entrenar.</p></article>
-        <article class="reveal card"><div class="icon">💆</div><h3>Terapia manual y masaje</h3><p>Alivio de contracturas, dolor cervical y lumbar.</p></article>
-        <article class="reveal card"><div class="icon">🧘</div><h3>Ejercicio terapéutico</h3><p>Programas de ejercicio adaptados a ti para ganar fuerza y movilidad.</p></article>
-        <article class="reveal card"><div class="icon">⚡</div><h3>Punción seca</h3><p>Tratamiento de puntos gatillo y dolor miofascial.</p></article>
-        <article class="reveal card"><div class="icon">🤰</div><h3>Suelo pélvico</h3><p>Prevención y recuperación en embarazo, posparto y otras etapas.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">🦴</div><h3>Fisioterapia traumatológica</h3><p>Esguinces, fracturas, tendinitis y recuperación tras cirugía.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">🏃</div><h3>Fisioterapia deportiva</h3><p>Prevención y tratamiento de lesiones para que vuelvas a entrenar.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">💆</div><h3>Terapia manual y masaje</h3><p>Alivio de contracturas, dolor cervical y lumbar.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">🧘</div><h3>Ejercicio terapéutico</h3><p>Programas de ejercicio adaptados a ti para ganar fuerza y movilidad.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">⚡</div><h3>Punción seca</h3><p>Tratamiento de puntos gatillo y dolor miofascial.</p></article>
+        <article class="reveal card" data-cursor="Ver"><div class="icon">🤰</div><h3>Suelo pélvico</h3><p>Prevención y recuperación en embarazo, posparto y otras etapas.</p></article>
+      </div>
+    </section>
+
+    <section class="pain" id="dolor">
+      <div class="section-head reveal">
+        <p class="eyebrow">Encuentra tu tratamiento</p>
+        <h2>¿Dónde te duele?</h2>
+        <p class="section-sub">Toca una zona del cuerpo y te contamos cómo podemos ayudarte.</p>
+      </div>
+      <div class="pain-wrap">
+        <svg class="body-map" viewBox="0 0 200 420" role="group" aria-label="Mapa del cuerpo">
+          <g class="silhouette">
+            <circle cx="100" cy="38" r="24"/>
+            <rect x="90" y="58" width="20" height="20" rx="6"/>
+            <path d="M58 82 Q100 70 142 82 L138 200 Q100 214 62 200 Z"/>
+            <path class="limb" d="M60 88 L38 196 L32 238"/>
+            <path class="limb" d="M140 88 L162 196 L168 238"/>
+            <path class="limb leg" d="M84 206 L80 310 L78 400"/>
+            <path class="limb leg" d="M116 206 L120 310 L122 400"/>
+          </g>
+          <g class="hotspots"></g>
+        </svg>
+        <div class="pain-panel" aria-live="polite">
+          <p class="pain-zone">Elige una zona</p>
+          <h3 class="pain-title">Cada dolor tiene su origen</h3>
+          <p class="pain-text">Selecciona en el cuerpo dónde notas la molestia: cuello, hombro, espalda, muñeca, rodilla o tobillo.</p>
+          <ul class="pain-tags"></ul>
+          <a href="#cita" class="btn btn-primary pain-cta" hidden>Quiero una cita por esto</a>
+        </div>
       </div>
     </section>
 
@@ -116,7 +150,7 @@
         <label>Nombre <input type="text" name="nombre" required></label>
         <label>Teléfono <input type="tel" name="telefono" required></label>
         <label class="full">Email <input type="email" name="email"></label>
-        <label class="full">¿Qué te ocurre? <textarea name="mensaje" rows="4"></textarea></label>
+        <label class="full">¿Qué te ocurre? <textarea name="mensaje" id="mensaje" rows="4"></textarea></label>
         <button type="submit" class="btn btn-primary full">Enviar solicitud</button>
       </form>
     </section>
