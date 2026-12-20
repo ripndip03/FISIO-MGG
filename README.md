@@ -5,4 +5,5 @@ Web estática (HTML + CSS + JS). Se publica en Vercel sin configuración: import
 - `index.html`: contenido de la web
 - `styles.css`: estilos y colores (variables al principio del archivo)
 - `script.js`: menú móvil y animaciones
-- `logo.svg`: logo MGG provisional (sustitúyelo por el definitivo con el mismo nombre)
+- `logo.svg`: logo completo MGG Fisioterapia (pie de página)
+- `logo-mark.svg`: solo el símbolo (cabecera y favicon)

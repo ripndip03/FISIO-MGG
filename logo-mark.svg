@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 6 156 156" width="400" height="400" role="img" aria-label="MGG Fisioterapia">
+  <defs>
+    <linearGradient id="mgg-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4db3a9"/>
+      <stop offset="1" stop-color="#1f6f6b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="88" r="70" fill="#eaf5f3"/>
+  <!-- Brazo que acompaña y sostiene: cuidado y movimiento -->
+  <path d="M112 44 C 150 30, 176 70, 160 108 C 146 142, 104 156, 68 140" fill="none" stroke="url(#mgg-g)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M84 60 C 58 72, 46 98, 54 124" fill="none" stroke="#4db3a9" stroke-width="6" stroke-linecap="round"/>
+  <!-- Cabeza -->
+  <circle cx="100" cy="30" r="11" fill="#1f6f6b"/>
+  <!-- Columna vertebral -->
+  <g fill="#1f6f6b"><rect x="97.0" y="45.8" width="14.0" height="8.5" rx="4.2" transform="rotate(-30.1 104.0 50.0)"/><rect x="102.6" y="60.7" width="16.4" height="9.0" rx="4.5" transform="rotate(-17.5 110.8 65.2)"/><rect x="104.2" y="75.7" width="18.8" height="9.5" rx="4.8" transform="rotate(-3.0 113.6 80.4)"/><rect x="101.8" y="90.6" width="21.2" height="10.0" rx="5.0" transform="rotate(11.9 112.4 95.6)"/><rect x="95.4" y="105.6" width="23.6" height="10.5" rx="5.2" transform="rotate(25.3 107.2 110.8)"/><rect x="85.0" y="120.5" width="26.0" height="11.0" rx="5.5" transform="rotate(36.4 98.0 126.0)"/></g>
+</svg>

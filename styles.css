@@ -100,7 +100,7 @@ section { padding: 6rem 6vw; }
 
 /* Pie */
 .site-footer { text-align: center; padding: 4rem 6vw 2rem; background: var(--ink); color: #cfe3e0; }
-.site-footer img { background: var(--white); border-radius: 50%; padding: 4px; }
+.site-footer img { background: var(--white); border-radius: 20px; padding: 10px; }
 .footer-nav { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; }
 .footer-nav a:hover { color: var(--white); }
 .copyright { font-size: .8rem; opacity: .6; }
