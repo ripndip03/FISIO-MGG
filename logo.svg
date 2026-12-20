@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="400" height="400">
+  <defs>
+    <linearGradient id="mgg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f6f6b"/>
+      <stop offset="1" stop-color="#3fa39b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="none" stroke="url(#mgg-grad)" stroke-width="4"/>
+  <path d="M60 14 C 66 26, 66 34, 60 42 C 54 34, 54 26, 60 14 Z" fill="#3fa39b"/>
+  <text x="60" y="78" text-anchor="middle" fill="url(#mgg-grad)" font-family="'Montserrat', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="1">MGG</text>
+  <text x="60" y="94" text-anchor="middle" fill="#1f6f6b" font-family="'Montserrat', 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="8.5" letter-spacing="2.5">FISIOTERAPIA</text>
+</svg>
